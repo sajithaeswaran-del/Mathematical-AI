@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathematical AI — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <!-- KaTeX for LaTeX rendering -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" defer></script>
+  <!-- Chart.js for analytics -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.3/chart.umd.min.js" defer></script>
+  <link rel="stylesheet" href="css/app.css" />
+</head>
+<body>
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <a href="index.html" class="sidebar-logo">
+        <div class="logo-icon"><span>∑</span></div>
+        <span class="logo-text">Mathematical<em>AI</em></span>
+      </a>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+
+    <!-- Level selector -->
+    <div class="level-selector">
+      <div class="level-selector-label">Learning level</div>
+      <select class="level-select" id="levelSelect">
+        <option value="LKG">LKG</option>
+        <option value="UKG">UKG</option>
+        <option value="Primary">Primary School</option>
+        <option value="Middle School">Middle School</option>
+        <option value="High School" selected>High School</option>
+        <option value="Competitive Exams">Competitive Exams</option>
+        <option value="Diploma">Diploma</option>
+        <option value="Undergraduate">Undergraduate</option>
+        <option value="Postgraduate">Postgraduate</option>
+        <option value="Engineering">Engineering Math</option>
+        <option value="Research">Research / PhD</option>
+      </select>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Main</div>
+      <a class="nav-item active" data-section="dashboard">
+        <i class="fa-solid fa-house"></i><span>Dashboard</span>
+      </a>
+      <a class="nav-item" data-section="chat">
+        <i class="fa-solid fa-comments"></i><span>AI Chat</span>
+        <span class="nav-badge">AI</span>
+      </a>
+      <a class="nav-item" data-section="history">
+        <i class="fa-solid fa-clock-rotate-left"></i><span>Previous Chats</span>
+      </a>
+
+      <div class="nav-section-label">Learn</div>
+      <a class="nav-item" data-section="formulas">
+        <i class="fa-solid fa-function"></i><span>Formula Library</span>
+      </a>
+      <a class="nav-item" data-section="recordings">
+        <i class="fa-solid fa-circle-play"></i><span>Recordings</span>
+      </a>
+      <a class="nav-item" data-section="projects">
+        <i class="fa-solid fa-folder-open"></i><span>Projects</span>
+      </a>
+
+      <div class="nav-section-label">Insights</div>
+      <a class="nav-item" data-section="analytics">
+        <i class="fa-solid fa-chart-pie"></i><span>Analytics</span>
+      </a>
+      <a class="nav-item" data-section="news">
+        <i class="fa-solid fa-newspaper"></i><span>News</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <a class="nav-item" data-section="profile">
+        <i class="fa-solid fa-user-circle"></i><span>Profile</span>
+      </a>
+      <button class="logout-btn" id="logoutBtn">
+        <i class="fa-solid fa-right-from-bracket"></i><span>Sign out</span>
+      </button>
+    </div>
+  </aside>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- ══ MAIN ══ -->
+  <main class="main" id="main">
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="topbar-menu" id="sidebarOpen" aria-label="Open sidebar">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="topbar-search">
+        <i class="fa-solid fa-search"></i>
+        <input type="text" id="globalSearch" placeholder="Search topics, formulas, chats…" />
+        <kbd>⌘K</kbd>
+      </div>
+      <div class="topbar-actions">
+        <button class="topbar-btn" id="newChatBtn" title="New chat">
+          <i class="fa-solid fa-pen-to-square"></i>
+        </button>
+        <div class="topbar-user" id="topbarUser">
+          <div class="user-avatar" id="topbarAvatar">A</div>
+          <span id="topbarName">Student</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── DASHBOARD SECTION ── -->
+    <section class="page-section active" id="sec-dashboard">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title" id="dashGreeting">Good morning 👋</h1>
+          <p class="page-sub" id="dashSub">Ready to master some mathematics today?</p>
+        </div>
+        <div class="page-header-actions">
+          <button class="btn-action" data-section="chat" id="startChatBtn">
+            <i class="fa-solid fa-comments"></i> Start session
+          </button>
+        </div>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-card-icon" style="--ic:#6366F1"><i class="fa-solid fa-check-circle"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-card-val" id="statSolved">247</div>
+            <div class="stat-card-label">Problems solved</div>
+          </div>
+          <div class="stat-card-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +12 today</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon" style="--ic:#F59E0B"><i class="fa-solid fa-fire"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-card-val" id="statStreak">18</div>
+            <div class="stat-card-label">Day streak</div>
+          </div>
+          <div class="stat-card-trend up"><i class="fa-solid fa-flame"></i> Personal best!</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon" style="--ic:#10B981"><i class="fa-solid fa-bullseye"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-card-val" id="statAccuracy">94%</div>
+            <div class="stat-card-label">Accuracy</div>
+          </div>
+          <div class="stat-card-trend up"><i class="fa-solid fa-arrow-trend-up"></i> +3% this week</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-icon" style="--ic:#06B6D4"><i class="fa-solid fa-clock"></i></div>
+          <div class="stat-card-body">
+            <div class="stat-card-val" id="statTime">4.2h</div>
+            <div class="stat-card-label">Time this week</div>
+          </div>
+          <div class="stat-card-trend"><i class="fa-solid fa-arrow-right"></i> On track</div>
+        </div>
+      </div>
+
+      <!-- Quick topics + recent chats -->
+      <div class="dash-grid">
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>Quick practice</h3>
+            <span class="dash-card-sub">Tap a topic to start</span>
+          </div>
+          <div class="quick-topics">
+            <button class="quick-topic" data-q="Explain the chain rule with a worked example">Calculus — Chain Rule</button>
+            <button class="quick-topic" data-q="What is the determinant and how is it calculated?">Linear Algebra — Determinants</button>
+            <button class="quick-topic" data-q="Solve a system of equations using substitution">Algebra — Systems</button>
+            <button class="quick-topic" data-q="Explain Bayes' theorem with a real-world example">Probability — Bayes</button>
+            <button class="quick-topic" data-q="What is the Pythagorean theorem and prove it geometrically?">Geometry — Pythagoras</button>
+            <button class="quick-topic" data-q="Explain limits and continuity in calculus">Calculus — Limits</button>
+          </div>
+        </div>
+        <div class="dash-card">
+          <div class="dash-card-header">
+            <h3>Recent sessions</h3>
+            <a class="dash-card-link" data-section="history">View all</a>
+          </div>
+          <div class="recent-chats-list" id="recentChatsList">
+            <div class="recent-chat-item" data-q="Integration by parts">
+              <div class="rci-dot" style="--c:#6366F1"></div>
+              <div class="rci-body">
+                <div class="rci-title">Integration by parts — Calculus II</div>
+                <div class="rci-time">2 hours ago</div>
+              </div>
+              <i class="fa-solid fa-arrow-right rci-arrow"></i>
+            </div>
+            <div class="recent-chat-item" data-q="Eigenvalues and eigenvectors">
+              <div class="rci-dot" style="--c:#06B6D4"></div>
+              <div class="rci-body">
+                <div class="rci-title">Eigenvalues & eigenvectors</div>
+                <div class="rci-time">Yesterday</div>
+              </div>
+              <i class="fa-solid fa-arrow-right rci-arrow"></i>
+            </div>
+            <div class="recent-chat-item" data-q="Binomial theorem expansion">
+              <div class="rci-dot" style="--c:#F59E0B"></div>
+              <div class="rci-body">
+                <div class="rci-title">Binomial theorem — expansion methods</div>
+                <div class="rci-time">2 days ago</div>
+              </div>
+              <i class="fa-solid fa-arrow-right rci-arrow"></i>
+            </div>
+            <div class="recent-chat-item" data-q="Normal distribution and z-scores">
+              <div class="rci-dot" style="--c:#EC4899"></div>
+              <div class="rci-body">
+                <div class="rci-title">Normal distribution & z-scores</div>
+                <div class="rci-time">3 days ago</div>
+              </div>
+              <i class="fa-solid fa-arrow-right rci-arrow"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── CHAT SECTION ── -->
+    <section class="page-section" id="sec-chat">
+      <div class="chat-layout">
+        <!-- Messages area -->
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-empty" id="chatEmpty">
+            <div class="chat-empty-icon">∑</div>
+            <h2>What would you like to learn today?</h2>
+            <p>Type a problem, upload a photo, or try one of the suggestions below.</p>
+            <div class="chat-suggestions">
+              <button class="sug-btn" data-q="Solve ∫x²eˣ dx using integration by parts with full steps">∫ Integration by parts</button>
+              <button class="sug-btn" data-q="Explain the fundamental theorem of calculus">FTC explained</button>
+              <button class="sug-btn" data-q="What is a matrix determinant and how do I calculate it?">Matrix determinant</button>
+              <button class="sug-btn" data-q="Solve the quadratic equation x² - 5x + 6 = 0">Quadratic equation</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Input area -->
+        <div class="chat-input-area">
+          <!-- Recording indicator -->
+          <div class="recording-bar" id="recordingBar" style="display:none">
+            <span class="rec-dot"></span>
+            <span>Recording… <span id="recTimer">0:00</span></span>
+            <button class="rec-stop-btn" id="recStopBtn"><i class="fa-solid fa-stop"></i> Stop</button>
+          </div>
+
+          <!-- Image preview -->
+          <div class="img-preview-bar" id="imgPreviewBar" style="display:none">
+            <img id="imgPreviewThumb" src="" alt="Preview" />
+            <span id="imgPreviewName">image.jpg</span>
+            <button onclick="clearImageAttachment()"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+
+          <div class="chat-input-box">
+            <textarea id="chatInput"
+              placeholder="Ask anything — type a problem, equation, or topic…"
+              rows="1"
+              maxlength="4000"></textarea>
+
+            <div class="chat-input-toolbar">
+              <div class="toolbar-left">
+                <label class="toolbar-btn" title="Upload photo of problem">
+                  <i class="fa-solid fa-image"></i>
+                  <input type="file" id="imageUpload" accept="image/*" style="display:none" />
+                </label>
+                <label class="toolbar-btn" title="Upload PDF / document">
+                  <i class="fa-solid fa-paperclip"></i>
+                  <input type="file" id="docUpload" accept=".pdf,.docx,.txt" style="display:none" />
+                </label>
+                <button class="toolbar-btn" id="formulaEditorBtn" title="Formula editor (LaTeX)">
+                  <i class="fa-solid fa-square-root-variable"></i>
+                </button>
+                <button class="toolbar-btn" id="recordBtn" title="Record session">
+                  <i class="fa-solid fa-circle-dot"></i>
+                </button>
+              </div>
+              <div class="toolbar-right">
+                <span class="char-count" id="charCount">0 / 4000</span>
+                <button class="send-btn" id="sendBtn" disabled>
+                  <i class="fa-solid fa-paper-plane"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-hint">Mathematical AI can make mistakes. Verify important results.</div>
+        </div>
+
+        <!-- Formula editor modal -->
+        <div class="formula-modal" id="formulaModal" style="display:none">
+          <div class="formula-modal-card">
+            <div class="formula-modal-header">
+              <h3>LaTeX Formula Editor</h3>
+              <button onclick="closeFormulaEditor()"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <input type="text" id="latexInput" class="latex-input"
+              placeholder="Type LaTeX e.g. \int_0^\infty e^{-x^2} dx = \frac{\sqrt{\pi}}{2}" />
+            <div class="latex-preview" id="latexPreview">Preview will appear here…</div>
+            <div class="formula-modal-footer">
+              <div class="latex-snippets">
+                <button onclick="insertLatex('\\\\int_{}^{}')" class="snippet-btn">∫</button>
+                <button onclick="insertLatex('\\\\sum_{n=0}^{\\\\infty}')" class="snippet-btn">∑</button>
+                <button onclick="insertLatex('\\\\frac{}{}')" class="snippet-btn">a/b</button>
+                <button onclick="insertLatex('\\\\sqrt{}')" class="snippet-btn">√</button>
+                <button onclick="insertLatex('\\\\lim_{x \\\\to 0}')" class="snippet-btn">lim</button>
+                <button onclick="insertLatex('\\\\infty')" class="snippet-btn">∞</button>
+                <button onclick="insertLatex('\\\\partial')" class="snippet-btn">∂</button>
+                <button onclick="insertLatex('\\\\nabla')" class="snippet-btn">∇</button>
+              </div>
+              <button class="btn-insert-latex" onclick="insertFormulaIntoChat()">Insert into chat</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HISTORY SECTION ── -->
+    <section class="page-section" id="sec-history">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Previous Chats</h1>
+          <p class="page-sub">All your past tutoring sessions</p>
+        </div>
+        <div class="history-search-wrap">
+          <i class="fa-solid fa-search"></i>
+          <input type="text" id="historySearch" placeholder="Search sessions…" />
+        </div>
+      </div>
+      <div class="history-filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="Calculus">Calculus</button>
+        <button class="filter-btn" data-filter="Algebra">Algebra</button>
+        <button class="filter-btn" data-filter="Geometry">Geometry</button>
+        <button class="filter-btn" data-filter="Statistics">Statistics</button>
+        <button class="filter-btn" data-filter="favorite">⭐ Favourites</button>
+      </div>
+      <div class="history-list" id="historyList">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ── FORMULA LIBRARY ── -->
+    <section class="page-section" id="sec-formulas">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Formula Library</h1>
+          <p class="page-sub">Every formula the AI has taught you — beautifully rendered</p>
+        </div>
+      </div>
+      <div class="formula-grid" id="formulaGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ── RECORDINGS ── -->
+    <section class="page-section" id="sec-recordings">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Recordings</h1>
+          <p class="page-sub">Saved tutoring sessions you can replay anytime</p>
+        </div>
+      </div>
+      <div class="recordings-grid" id="recordingsGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ── PROJECTS ── -->
+    <section class="page-section" id="sec-projects">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Projects</h1>
+          <p class="page-sub">Long-form assignments and multi-session work</p>
+        </div>
+        <button class="btn-action" id="newProjectBtn">
+          <i class="fa-solid fa-plus"></i> New project
+        </button>
+      </div>
+      <div class="projects-grid" id="projectsGrid">
+        <div class="empty-state">
+          <i class="fa-solid fa-folder-plus"></i>
+          <h3>No projects yet</h3>
+          <p>Create a project to save and organise multi-session work on a topic.</p>
+          <button class="btn-action" onclick="document.getElementById('newProjectBtn').click()">
+            <i class="fa-solid fa-plus"></i> Create first project
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── ANALYTICS ── -->
+    <section class="page-section" id="sec-analytics">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Your Analytics</h1>
+          <p class="page-sub">Learning progress and insights</p>
+        </div>
+      </div>
+      <div class="analytics-grid">
+        <div class="analytics-card analytics-card--wide">
+          <h3>Problems solved this week</h3>
+          <canvas id="weekChart" height="100"></canvas>
+        </div>
+        <div class="analytics-card">
+          <h3>Topic distribution</h3>
+          <canvas id="topicChart" height="200"></canvas>
+        </div>
+        <div class="analytics-card">
+          <h3>Topics mastered</h3>
+          <div class="topic-mastery-list" id="masteryList">
+            <div class="mastery-row"><span>Integration</span><div class="mastery-bar"><div style="width:87%;background:#6366F1"></div></div><span>87%</span></div>
+            <div class="mastery-row"><span>Differentiation</span><div class="mastery-bar"><div style="width:92%;background:#10B981"></div></div><span>92%</span></div>
+            <div class="mastery-row"><span>Linear Algebra</span><div class="mastery-bar"><div style="width:73%;background:#06B6D4"></div></div><span>73%</span></div>
+            <div class="mastery-row"><span>Statistics</span><div class="mastery-bar"><div style="width:65%;background:#F59E0B"></div></div><span>65%</span></div>
+            <div class="mastery-row"><span>Number Theory</span><div class="mastery-bar"><div style="width:48%;background:#EC4899"></div></div><span>48%</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── NEWS ── -->
+    <section class="page-section" id="sec-news">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Math & STEM News</h1>
+          <p class="page-sub">Latest from the world of mathematics and education</p>
+        </div>
+      </div>
+      <div class="news-grid" id="newsGrid">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ── PROFILE ── -->
+    <section class="page-section" id="sec-profile">
+      <div class="page-header">
+        <h1 class="page-title">Your Profile</h1>
+      </div>
+      <div class="profile-layout">
+        <!-- Student ID Card -->
+        <div class="profile-id-card">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar" id="profileAvatarLg">A</div>
+            <button class="avatar-change-btn"><i class="fa-solid fa-camera"></i></button>
+          </div>
+          <div class="profile-id-name" id="profileName">Student</div>
+          <div class="profile-id-level" id="profileLevel">High School</div>
+          <div class="profile-id-code" id="profileId">MATHAI-XXXXXX</div>
+          <div class="profile-id-label">Student ID</div>
+          <div class="profile-id-badges">
+            <span class="id-badge">Free tier</span>
+            <span class="id-badge green">Email verified</span>
+          </div>
+        </div>
+
+        <!-- Profile form -->
+        <div class="profile-form-area">
+          <div class="settings-card">
+            <h3>Personal Information</h3>
+            <div class="settings-fields">
+              <div class="settings-field">
+                <label>Full name</label>
+                <input type="text" id="settingsName" />
+              </div>
+              <div class="settings-field">
+                <label>Email address</label>
+                <input type="email" id="settingsEmail" readonly />
+              </div>
+              <div class="settings-field">
+                <label>Learning level</label>
+                <select id="settingsLevel">
+                  <option value="LKG">LKG</option>
+                  <option value="UKG">UKG</option>
+                  <option value="Primary">Primary School</option>
+                  <option value="Middle School">Middle School</option>
+                  <option value="High School">High School</option>
+                  <option value="Competitive Exams">Competitive Exams</option>
+                  <option value="Diploma">Diploma</option>
+                  <option value="Undergraduate">Undergraduate</option>
+                  <option value="Postgraduate">Postgraduate</option>
+                  <option value="Engineering">Engineering Math</option>
+                  <option value="Research">Research / PhD</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-save" id="saveProfileBtn">Save changes</button>
+          </div>
+
+          <div class="settings-card">
+            <h3>Appearance</h3>
+            <div class="theme-selector">
+              <button class="theme-btn active" data-theme="dark"><i class="fa-solid fa-moon"></i> Dark</button>
+              <button class="theme-btn" data-theme="light"><i class="fa-solid fa-sun"></i> Light</button>
+              <button class="theme-btn" data-theme="system"><i class="fa-solid fa-circle-half-stroke"></i> System</button>
+            </div>
+          </div>
+
+          <div class="settings-card settings-card--danger">
+            <h3>Danger Zone</h3>
+            <p>Delete your account and all associated data permanently.</p>
+            <button class="btn-danger">Delete account</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══ FORMULA DETAIL DRAWER ══ -->
+  <div class="formula-drawer" id="formulaDrawer" style="display:none">
+    <div class="drawer-backdrop" onclick="closeFormulaDrawer()"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3 id="drawerFormulaName">Formula</h3>
+        <button onclick="closeFormulaDrawer()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="drawer-formula" id="drawerFormula"></div>
+      <div class="drawer-derivation" id="drawerDerivation"></div>
+      <div class="drawer-terms" id="drawerTerms"></div>
+    </div>
+  </div>
+
+  <!-- ══ EXPORT TOAST ══ -->
+  <div class="toast" id="toast" style="display:none">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg">Done!</span>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

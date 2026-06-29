@@ -1,0 +1,59 @@
+version: '3.9'
+
+services:
+  # ── MongoDB ──────────────────────────────────────────────────────
+  mongo:
+    image: mongo:7
+    container_name: mathai-mongo
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_DATABASE: mathematical_ai
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - mathai-net
+
+  # ── Backend API ──────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: mathai-backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      MONGO_URI: mongodb://mongo:27017/mathematical_ai
+      NODE_ENV: production
+    ports:
+      - '4000:4000'
+    depends_on:
+      - mongo
+    networks:
+      - mathai-net
+    volumes:
+      - ./backend/storage:/app/storage
+
+  # ── Frontend (served via nginx) ───────────────────────────────────
+  frontend:
+    image: nginx:alpine
+    container_name: mathai-frontend
+    restart: unless-stopped
+    ports:
+      - '80:80'
+      - '443:443'
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - backend
+    networks:
+      - mathai-net
+
+volumes:
+  mongo_data:
+
+networks:
+  mathai-net:
+    driver: bridge

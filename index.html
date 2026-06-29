@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathematical AI — Your AI Math Tutor</title>
+  <meta name="description" content="AI-powered mathematics tutoring from kindergarten to PhD. Solve problems, visualize concepts, and learn with animated step-by-step explanations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+
+  <!-- ══ FLOATING MATH CONSTELLATION CANVAS ══ -->
+  <canvas id="mathCanvas" aria-hidden="true"></canvas>
+
+  <!-- ══ NAVIGATION ══ -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="logo-icon"><span>∑</span></div>
+        <span class="logo-text">Mathematical<em>AI</em></span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#levels">Levels</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#demo">Demo</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="login.html" class="btn-ghost">Sign in</a>
+        <a href="register.html" class="btn-primary">Start free</a>
+      </div>
+      <button class="nav-mobile-toggle" id="navToggle" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+    <div class="nav-mobile-menu" id="mobileMenu">
+      <a href="#features">Features</a>
+      <a href="#levels">Levels</a>
+      <a href="#how">How it works</a>
+      <a href="login.html">Sign in</a>
+      <a href="register.html" class="btn-primary">Start free</a>
+    </div>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        AI-Powered · Adaptive · Visual
+      </div>
+      <h1 class="hero-title">
+        Mathematics,<br/>
+        <span class="title-gradient">explained like</span><br/>
+        a real teacher.
+      </h1>
+      <p class="hero-subtitle">
+        From counting blocks to differential geometry — Mathematical AI adapts its teaching depth, vocabulary, and visual style to your exact level.
+      </p>
+      <div class="hero-actions">
+        <a href="register.html" class="btn-hero-primary">
+          <i class="fa-solid fa-rocket"></i> Start learning free
+        </a>
+        <a href="#demo" class="btn-hero-ghost">
+          <i class="fa-solid fa-play"></i> See it in action
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-val">11</span><span class="stat-label">Learning Levels</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-val">30+</span><span class="stat-label">Math Topics</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="stat-val">∞</span><span class="stat-label">Problems Solved</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="chat-preview">
+        <div class="preview-header">
+          <div class="preview-dots"><span></span><span></span><span></span></div>
+          <span class="preview-title">Mathematical AI Chat</span>
+          <span class="preview-level">Grade 11</span>
+        </div>
+        <div class="preview-messages">
+          <div class="preview-msg user">
+            <div class="msg-bubble">Solve the integral ∫x²e^x dx using integration by parts</div>
+          </div>
+          <div class="preview-msg ai">
+            <div class="msg-avatar">∑</div>
+            <div class="msg-content">
+              <div class="msg-bubble ai-bubble">
+                <div class="msg-topic-tag">Integration by Parts · Calculus II</div>
+                <p>We use the formula <span class="inline-math">∫u dv = uv − ∫v du</span></p>
+                <div class="step-list">
+                  <div class="step"><span class="step-n">1</span><span>Let <strong>u = x²</strong> → du = 2x dx</span></div>
+                  <div class="step"><span class="step-n">2</span><span>Let <strong>dv = eˣ dx</strong> → v = eˣ</span></div>
+                  <div class="step"><span class="step-n">3</span><span>Apply twice: x²eˣ − 2xeˣ + 2eˣ + C</span></div>
+                </div>
+                <div class="formula-chip">
+                  <i class="fa-solid fa-function"></i>
+                  <span class="mono">∫x²eˣ dx = eˣ(x² − 2x + 2) + C</span>
+                </div>
+              </div>
+              <div class="msg-actions">
+                <button><i class="fa-solid fa-thumbs-up"></i></button>
+                <button><i class="fa-solid fa-share"></i></button>
+                <button><i class="fa-solid fa-copy"></i></button>
+                <button><i class="fa-solid fa-rotate-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-input">
+          <div class="preview-input-area">Ask a math question…</div>
+          <div class="preview-input-tools">
+            <button title="Upload image"><i class="fa-solid fa-image"></i></button>
+            <button title="Formula editor"><i class="fa-solid fa-square-root-variable"></i></button>
+            <button title="Voice input"><i class="fa-solid fa-microphone"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TRUSTED / SOCIAL PROOF ══ -->
+  <div class="trust-bar">
+    <span class="trust-label">Built for every learner —</span>
+    <div class="trust-levels">
+      <span>Kindergarten</span><span>·</span><span>School</span><span>·</span>
+      <span>Competitive Exams</span><span>·</span><span>Engineering</span><span>·</span>
+      <span>PhD Research</span>
+    </div>
+  </div>
+
+  <!-- ══ FEATURES ══ -->
+  <section class="section" id="features">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-eyebrow">Core features</span>
+        <h2 class="section-title">Not just a solver.<br/>A real tutor.</h2>
+        <p class="section-subtitle">Mathematical AI teaches concepts, not just answers.</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card feature-card--large">
+          <div class="feature-icon" style="--ic:#6366F1"><i class="fa-solid fa-robot"></i></div>
+          <h3>Adaptive AI Tutor</h3>
+          <p>The AI adjusts vocabulary, depth, and teaching style based on your selected level — simple analogies for kids, rigorous derivations for engineers.</p>
+          <div class="feature-tag">GPT-4 class reasoning</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="--ic:#06B6D4"><i class="fa-solid fa-chart-line"></i></div>
+          <h3>Live Graph Plots</h3>
+          <p>Every function is plotted interactively. Drag sliders to change coefficients and watch the graph update in real time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="--ic:#8B5CF6"><i class="fa-solid fa-film"></i></div>
+          <h3>Animated Explanations</h3>
+          <p>Watch concepts unfold step-by-step like a whiteboard session — generated automatically for complex topics.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="--ic:#F59E0B"><i class="fa-solid fa-camera"></i></div>
+          <h3>Photo Input & OCR</h3>
+          <p>Snap a photo of any handwritten or printed problem. Our Mathpix-powered OCR converts it to LaTeX instantly.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="--ic:#10B981"><i class="fa-solid fa-function"></i></div>
+          <h3>Digital Formula Library</h3>
+          <p>Every formula extracted, beautifully rendered with full derivations and tap-to-expand symbol explanations.</p>
+        </div>
+        <div class="feature-card feature-card--large">
+          <div class="feature-icon" style="--ic:#EF4444"><i class="fa-solid fa-circle-dot"></i></div>
+          <h3>Session Recording</h3>
+          <p>Record any tutoring session as a video — screen, AI narration, and animations all captured. Auto-organized by topic and date, downloadable anytime.</p>
+          <div class="feature-tag">Audio · Video · Auto-save</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="--ic:#EC4899"><i class="fa-solid fa-file-pdf"></i></div>
+          <h3>PDF / DOCX Export</h3>
+          <p>Every Q&A session auto-converts to a formatted, downloadable document with rendered equations.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon" style="--ic:#6366F1"><i class="fa-solid fa-chart-bar"></i></div>
+          <h3>Learning Analytics</h3>
+          <p>Track topics mastered, accuracy trends, study streaks, and time spent — all in a personal dashboard.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ LEVELS ══ -->
+  <section class="section section--alt" id="levels">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-eyebrow">Adaptive learning</span>
+        <h2 class="section-title">One platform.<br/>Every level.</h2>
+        <p class="section-subtitle">The AI detects or asks for your level and adjusts everything — from tone to notation depth.</p>
+      </div>
+      <div class="levels-track">
+        <div class="level-card" data-level="0">
+          <div class="level-emoji">🧒</div>
+          <div class="level-name">LKG / UKG</div>
+          <div class="level-desc">Simple counting, shapes, and patterns with playful analogies</div>
+        </div>
+        <div class="level-card" data-level="1">
+          <div class="level-emoji">📚</div>
+          <div class="level-name">Primary School</div>
+          <div class="level-desc">Arithmetic, basic fractions, and geometry with visual aids</div>
+        </div>
+        <div class="level-card" data-level="2">
+          <div class="level-emoji">🔢</div>
+          <div class="level-name">Middle School</div>
+          <div class="level-desc">Algebra fundamentals, ratios, and introductory data analysis</div>
+        </div>
+        <div class="level-card active" data-level="3">
+          <div class="level-emoji">📐</div>
+          <div class="level-name">High School</div>
+          <div class="level-desc">Trigonometry, quadratics, coordinate geometry, statistics</div>
+        </div>
+        <div class="level-card" data-level="4">
+          <div class="level-emoji">🏆</div>
+          <div class="level-name">Competitive</div>
+          <div class="level-desc">Olympiad strategies, AMC, JEE, SAT — fastest valid methods</div>
+        </div>
+        <div class="level-card" data-level="5">
+          <div class="level-emoji">🎓</div>
+          <div class="level-name">Undergraduate</div>
+          <div class="level-desc">Calculus, linear algebra, probability theory, formal proofs</div>
+        </div>
+        <div class="level-card" data-level="6">
+          <div class="level-emoji">⚙️</div>
+          <div class="level-name">Engineering</div>
+          <div class="level-desc">Applied math, numerical methods, diff. equations, transforms</div>
+        </div>
+        <div class="level-card" data-level="7">
+          <div class="level-emoji">🔬</div>
+          <div class="level-name">Research</div>
+          <div class="level-desc">Advanced analysis, topology, measure theory, graduate rigour</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ HOW IT WORKS ══ -->
+  <section class="section" id="how">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-eyebrow">How it works</span>
+        <h2 class="section-title">Ask anything.<br/>Understand everything.</h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="how-number">01</div>
+          <div class="how-icon"><i class="fa-solid fa-keyboard"></i></div>
+          <h3>Type, snap, or speak</h3>
+          <p>Input your problem as text, a photo of your notebook, a PDF, or voice — the AI handles all formats.</p>
+        </div>
+        <div class="how-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="how-step">
+          <div class="how-number">02</div>
+          <div class="how-icon"><i class="fa-solid fa-gears"></i></div>
+          <h3>AI classifies and teaches</h3>
+          <p>The tutor identifies topic and difficulty, then explains step-by-step at your level with formulas and graphs.</p>
+        </div>
+        <div class="how-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+        <div class="how-step">
+          <div class="how-number">03</div>
+          <div class="how-icon"><i class="fa-solid fa-eye"></i></div>
+          <h3>See it, save it</h3>
+          <p>Visualize with interactive graphs, record the session as a video, and export the full lesson as a PDF.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ DEMO PREVIEW ══ -->
+  <section class="section section--alt" id="demo">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-eyebrow">Live preview</span>
+        <h2 class="section-title">The dashboard<br/>at a glance.</h2>
+      </div>
+      <div class="demo-frame">
+        <div class="demo-sidebar">
+          <div class="demo-logo">∑ Mathematical AI</div>
+          <nav class="demo-nav">
+            <a class="demo-nav-item active"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a class="demo-nav-item"><i class="fa-solid fa-comments"></i> AI Chat</a>
+            <a class="demo-nav-item"><i class="fa-solid fa-clock-rotate-left"></i> History</a>
+            <a class="demo-nav-item"><i class="fa-solid fa-function"></i> Formulas</a>
+            <a class="demo-nav-item"><i class="fa-solid fa-circle-play"></i> Recordings</a>
+            <a class="demo-nav-item"><i class="fa-solid fa-chart-pie"></i> Analytics</a>
+          </nav>
+        </div>
+        <div class="demo-main">
+          <div class="demo-topbar">
+            <span class="demo-greeting">Good morning, Aditya 👋</span>
+            <span class="demo-level-badge">High School · Grade 11</span>
+          </div>
+          <div class="demo-cards">
+            <div class="demo-card">
+              <div class="demo-card-val">247</div>
+              <div class="demo-card-label">Problems solved</div>
+              <div class="demo-card-bar" style="--pct:74%"></div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-card-val">18</div>
+              <div class="demo-card-label">Day streak 🔥</div>
+              <div class="demo-card-bar" style="--pct:60%;--clr:#F59E0B"></div>
+            </div>
+            <div class="demo-card">
+              <div class="demo-card-val">94%</div>
+              <div class="demo-card-label">Accuracy</div>
+              <div class="demo-card-bar" style="--pct:94%;--clr:#10B981"></div>
+            </div>
+          </div>
+          <div class="demo-recent">
+            <div class="demo-recent-title">Recent sessions</div>
+            <div class="demo-chat-row"><span class="demo-topic-dot" style="--c:#6366F1"></span><span>Integration by parts — Calculus II</span><span class="demo-time">2h ago</span></div>
+            <div class="demo-chat-row"><span class="demo-topic-dot" style="--c:#06B6D4"></span><span>Eigenvalues & eigenvectors</span><span class="demo-time">Yesterday</span></div>
+            <div class="demo-chat-row"><span class="demo-topic-dot" style="--c:#F59E0B"></span><span>Binomial theorem — expansion</span><span class="demo-time">2 days ago</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="demo-cta">
+        <a href="register.html" class="btn-primary btn-lg">
+          Open your dashboard <i class="fa-solid fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ TOPICS ══ -->
+  <section class="section" id="topics">
+    <div class="section-inner">
+      <div class="section-header">
+        <span class="section-eyebrow">Coverage</span>
+        <h2 class="section-title">Every branch<br/>of mathematics.</h2>
+      </div>
+      <div class="topics-cloud">
+        <span class="topic-pill">Arithmetic</span>
+        <span class="topic-pill hot">Algebra</span>
+        <span class="topic-pill">Geometry</span>
+        <span class="topic-pill hot">Calculus</span>
+        <span class="topic-pill">Trigonometry</span>
+        <span class="topic-pill">Statistics</span>
+        <span class="topic-pill">Probability</span>
+        <span class="topic-pill hot">Linear Algebra</span>
+        <span class="topic-pill">Differential Equations</span>
+        <span class="topic-pill">Numerical Methods</span>
+        <span class="topic-pill">Discrete Math</span>
+        <span class="topic-pill hot">Complex Analysis</span>
+        <span class="topic-pill">Number Theory</span>
+        <span class="topic-pill">Topology</span>
+        <span class="topic-pill">Graph Theory</span>
+        <span class="topic-pill">Abstract Algebra</span>
+        <span class="topic-pill">Real Analysis</span>
+        <span class="topic-pill hot">Engineering Math</span>
+        <span class="topic-pill">Olympiad Problems</span>
+        <span class="topic-pill">Fourier Analysis</span>
+        <span class="topic-pill">Measure Theory</span>
+        <span class="topic-pill">Applied Math</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA ══ -->
+  <section class="section cta-section">
+    <div class="section-inner">
+      <div class="cta-box">
+        <div class="cta-glow"></div>
+        <span class="section-eyebrow">Get started today</span>
+        <h2 class="cta-title">Your personal<br/>math teacher is ready.</h2>
+        <p class="cta-sub">No credit card required. Free access to core features forever.</p>
+        <div class="cta-actions">
+          <a href="register.html" class="btn-hero-primary">
+            <i class="fa-solid fa-graduation-cap"></i> Create free account
+          </a>
+          <a href="login.html" class="btn-hero-ghost">Already have an account?</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <div class="logo-icon"><span>∑</span></div>
+          <span class="logo-text">Mathematical<em>AI</em></span>
+        </div>
+        <p>AI-powered mathematics tutoring for every learner, at every level.</p>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <a href="#features">Features</a>
+          <a href="#levels">Learning Levels</a>
+          <a href="#topics">Topics</a>
+          <a href="app.html">Open App</a>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <a href="register.html">Sign up free</a>
+          <a href="login.html">Sign in</a>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">COPPA / GDPR</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Mathematical AI. Built with ❤️ and ∑.</span>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>

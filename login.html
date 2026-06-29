@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Mathematical AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <canvas id="mathCanvas" aria-hidden="true"></canvas>
+
+  <div class="auth-layout">
+    <!-- Left panel (branding) -->
+    <div class="auth-panel-brand">
+      <a href="index.html" class="auth-logo">
+        <div class="logo-icon"><span>∑</span></div>
+        <span class="logo-text">Mathematical<em>AI</em></span>
+      </a>
+      <div class="brand-quote">
+        <div class="brand-formula">e<sup>iπ</sup> + 1 = 0</div>
+        <p class="brand-tagline">Mathematics is the language of the universe. We help you speak it fluently.</p>
+      </div>
+      <div class="brand-stats">
+        <div class="bstat"><span class="bstat-n">11</span><span class="bstat-l">Learning levels</span></div>
+        <div class="bstat"><span class="bstat-n">30+</span><span class="bstat-l">Math topics</span></div>
+        <div class="bstat"><span class="bstat-n">∞</span><span class="bstat-l">Problems solved</span></div>
+      </div>
+    </div>
+
+    <!-- Right panel (form) -->
+    <div class="auth-panel-form">
+      <div class="auth-form-card">
+        <div class="auth-form-header">
+          <h1>Welcome back</h1>
+          <p>Sign in to continue your learning journey</p>
+        </div>
+
+        <div id="alertBox" class="alert" style="display:none"></div>
+
+        <form id="loginForm" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="email">Email address</label>
+            <div class="field-wrap">
+              <i class="fa-solid fa-envelope field-icon"></i>
+              <input type="email" id="email" name="email"
+                placeholder="you@example.com" autocomplete="email" required />
+            </div>
+            <span class="field-error" id="emailErr"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="password">
+              Password
+              <a href="forgot.html" class="label-link">Forgot password?</a>
+            </label>
+            <div class="field-wrap">
+              <i class="fa-solid fa-lock field-icon"></i>
+              <input type="password" id="password" name="password"
+                placeholder="Your password" autocomplete="current-password" required />
+              <button type="button" class="field-toggle" id="pwToggle" aria-label="Show password">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+            </div>
+            <span class="field-error" id="passwordErr"></span>
+          </div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span class="btn-label">Sign in</span>
+            <i class="fa-solid fa-arrow-right btn-arrow"></i>
+            <span class="btn-spinner" style="display:none"><i class="fa-solid fa-spinner fa-spin"></i></span>
+          </button>
+        </form>
+
+        <div class="auth-divider"><span>or continue with</span></div>
+
+        <div class="social-btns">
+          <button class="social-btn" onclick="socialNotice()">
+            <i class="fa-brands fa-google"></i> Google
+          </button>
+          <button class="social-btn" onclick="socialNotice()">
+            <i class="fa-brands fa-github"></i> GitHub
+          </button>
+        </div>
+
+        <p class="auth-switch">
+          Don't have an account? <a href="register.html">Create one free</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    function socialNotice() {
+      showAlert('Social login coming soon. Use email for now.', 'info');
+    }
+  </script>
+</body>
+</html>

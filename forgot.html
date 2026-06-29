@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reset Password — Mathematical AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+  <style>
+    .auth-layout { grid-template-columns: 1fr; }
+    .auth-panel-form { min-height: 100vh; }
+    .forgot-icon {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.1));
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 26px; color: var(--brand);
+      margin: 0 auto 20px;
+    }
+    .auth-form-header { text-align: center; }
+    .back-link {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--text-3); font-size: 13px; text-decoration: none;
+      margin-bottom: 28px; transition: color 0.15s;
+    }
+    .back-link:hover { color: var(--text-1); }
+    .step-panel { display: none; }
+    .step-panel.active { display: block; }
+  </style>
+</head>
+<body>
+  <canvas id="mathCanvas" aria-hidden="true"></canvas>
+
+  <div class="auth-layout">
+    <div class="auth-panel-form">
+      <div class="auth-form-card">
+
+        <a href="login.html" class="back-link">
+          <i class="fa-solid fa-arrow-left"></i> Back to sign in
+        </a>
+
+        <div id="alertBox" class="alert" style="display:none"></div>
+
+        <!-- Step 1: Enter email -->
+        <div class="step-panel active" id="step1">
+          <div class="auth-form-header">
+            <div class="forgot-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+            <h1>Forgot password?</h1>
+            <p>Enter your email and we'll send a reset link.</p>
+          </div>
+          <br/>
+          <form id="forgotForm" class="auth-form" novalidate>
+            <div class="field-group">
+              <label for="email">Email address</label>
+              <div class="field-wrap">
+                <i class="fa-solid fa-envelope field-icon"></i>
+                <input type="email" id="email" name="email"
+                  placeholder="you@example.com" autocomplete="email" required />
+              </div>
+              <span class="field-error" id="emailErr"></span>
+            </div>
+            <button type="submit" class="btn-submit" id="submitBtn">
+              <span class="btn-label"><i class="fa-solid fa-paper-plane"></i> &nbsp;Send reset link</span>
+              <span class="btn-spinner" style="display:none"><i class="fa-solid fa-spinner fa-spin"></i></span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Step 2: Check email -->
+        <div class="step-panel" id="step2">
+          <div class="auth-form-header">
+            <div class="forgot-icon"><i class="fa-solid fa-circle-check" style="color:var(--green)"></i></div>
+            <h1>Check your inbox</h1>
+            <p>We've sent a password reset link to <strong id="sentTo"></strong>.
+               It expires in 15 minutes.</p>
+          </div>
+          <br/>
+          <p style="font-size:13px;color:var(--text-3);text-align:center">
+            Didn't receive it? Check your spam folder, or
+            <a href="#" id="resendLink" style="color:var(--brand)">resend</a>.
+          </p>
+          <br/>
+          <a href="login.html" class="btn-submit" style="text-decoration:none;display:flex;justify-content:center;">
+            Back to sign in
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/auth.js"></script>
+  <script>
+    const API = 'http://localhost:4000/api';
+
+    document.getElementById('forgotForm')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const errEl = document.getElementById('emailErr');
+      if (!email) { errEl.textContent = 'Email is required'; return; }
+      errEl.textContent = '';
+
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = true;
+      btn.querySelector('.btn-label').style.display = 'none';
+      btn.querySelector('.btn-spinner').style.display = '';
+
+      try {
+        await fetch(`${API}/auth/forgot-password`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+      } catch(_) {}
+
+      // Always show step 2 (security — don't reveal if email exists)
+      document.getElementById('sentTo').textContent = email;
+      document.getElementById('step1').classList.remove('active');
+      document.getElementById('step2').classList.add('active');
+    });
+
+    document.getElementById('resendLink')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.getElementById('step1').classList.add('active');
+      document.getElementById('step2').classList.remove('active');
+    });
+  </script>
+</body>
+</html>
